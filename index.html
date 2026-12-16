@@ -1126,66 +1126,29 @@
 
     .barrier {
       width: min(94vw, 1100px);
-      height: 110px;
+      height: 120px;
       margin-top: 26px;
       display: flex;
       align-items: flex-start;
       justify-content: space-between
     }
 
-    .post {
-      position: relative;
-      flex: none;
-      width: 16px;
-      height: 96px;
-      display: block;
-      margin-top: 26px;
-    }
-
+    /* chrome stanchion: ball top, collar, slim pole, flat disc base */
+    .post { position: relative; flex: none; width: 10px; height: 112px; display: block; background: linear-gradient(90deg,#4d5258,#f7f9fb 32%,#aeb4bb 52%,#fff 66%,#565b61); z-index: 1 }
     .post::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      width: 20px;
-      height: 20px;
-      margin-left: -10px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 30%, #fff1c4, #d49c48 45%, #6b4413);
-      z-index: 2
+      content: ""; position: absolute; left: 50%; top: -14px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #fff, #c3c8ce 40%, #50555b)
     }
-
     .post::after {
-      content: "";
-      position: absolute;
-      left: 50%;
-      top: 16px;
-      bottom: 8px;
-      width: 7px;
-      margin-left: -3.5px;
-      background: linear-gradient(90deg, #7c4f18, #ffe7aa 40%, #d49c48 60%, #5a3a10)
+      content: ""; position: absolute; left: -4px; right: -4px; top: 2px; height: 11px; border-radius: 3px; background: linear-gradient(90deg,#4d5258,#f7f9fb 32%,#aeb4bb 52%,#fff 66%,#565b61)
     }
-
     .post b {
-      position: absolute;
-      left: 50%;
-      bottom: 0;
-      width: 48px;
-      height: 10px;
-      margin-left: -24px;
-      border-radius: 50%;
-      background: radial-gradient(#d49c48, #4a2f0c);
-      box-shadow: 0 8px 14px rgba(0, 0, 0, .7)
+      position: absolute; left: 50%; bottom: -5px; width: 48px; height: 11px; margin-left: -24px; border-radius: 50%;
+      background: linear-gradient(90deg,#4d5258,#f7f9fb 32%,#aeb4bb 52%,#fff 66%,#565b61); box-shadow: 0 3px 0 #5d6268, 0 10px 14px rgba(0, 0, 0, .7)
     }
 
-    .rope {
-      flex: 1;
-      height: 56px;
-      margin: 4px -6px 0;
-      overflow: visible;
-      fill: none;
-      filter: drop-shadow(0 14px 8px rgba(0, 0, 0, .5))
-    }
+    .rope { flex: 1; min-width: 0; height: 56px; margin: 4px -1px 0; overflow: visible; fill: none; filter: drop-shadow(0 12px 7px rgba(0, 0, 0, .45)) }
+    .rope.end { flex: .5 }
 
     /* ===== museum showcase modal ===== */
     #showcase {
@@ -2001,7 +1964,17 @@
         width: min(96vw, 150svh)
       }
     }
+      /* pixel-couple cursor */
+    @media (hover: hover) and (pointer: fine) {
+      html, body, body *, #showcase, #showcase * { cursor: url("assets/cursor.png") 25 4, auto !important }
+    }
+    /* every photo fills its frame; positions keep faces in view */
+    .ph img[src$="memory-1.jpg"] { object-position: 41% 50% }
+    .ph img[src$="memory-5.jpg"] { object-position: 80% 50% }
+    .ph img[src$="memory-10.jpg"] { object-position: 62% 50% }
+    .ph::after { box-shadow: inset 0 0 14px rgba(0, 0, 0, .5) }
   </style>
+  <link rel="stylesheet" href="story.css">
 </head>
 
 <body>
@@ -2148,31 +2121,7 @@
       </div>
       <p class="visually-hidden" id="hall-status" role="status" aria-live="polite"></p>
     </div>
-    <div class="barrier reveal"><i class="post"><b></b></i><svg class="rope" viewBox="0 0 100 40"
-        preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0 3Q50 46 100 3" stroke="#2a050c" stroke-width="13" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 3Q50 46 100 3" stroke="#8c1226" stroke-width="10" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 1.5Q50 44 100 1.5" stroke="#d94a5e" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-      </svg><i class="post"><b></b></i><svg class="rope" viewBox="0 0 100 40" preserveAspectRatio="none"
-        aria-hidden="true">
-        <path d="M0 3Q50 46 100 3" stroke="#2a050c" stroke-width="13" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 3Q50 46 100 3" stroke="#8c1226" stroke-width="10" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 1.5Q50 44 100 1.5" stroke="#d94a5e" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-      </svg><i class="post"><b></b></i><svg class="rope" viewBox="0 0 100 40" preserveAspectRatio="none"
-        aria-hidden="true">
-        <path d="M0 3Q50 46 100 3" stroke="#2a050c" stroke-width="13" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 3Q50 46 100 3" stroke="#8c1226" stroke-width="10" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-        <path d="M0 1.5Q50 44 100 1.5" stroke="#d94a5e" stroke-opacity=".45" stroke-width="2.5" stroke-linecap="round"
-          vector-effect="non-scaling-stroke" />
-      </svg><i class="post"><b></b></i></div>
+    <div class="barrier reveal"><svg class="rope end" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 100 56" preserveAspectRatio="none" overflow="visible"><path d="M0 44Q55 42 100 5" stroke="#4a0508" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 44Q55 42 100 5" stroke="#a30f16" stroke-width="6" vector-effect="non-scaling-stroke"/></svg><svg x="100%" y="5" overflow="visible"><rect x="-9" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg></svg><i class="post"><b></b></i><svg class="rope" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 100 56" preserveAspectRatio="none" overflow="visible"><path d="M0 5Q50 82 100 5" stroke="#4a0508" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 5Q50 82 100 5" stroke="#a30f16" stroke-width="6" vector-effect="non-scaling-stroke"/></svg><svg x="0%" y="5" overflow="visible"><rect x="0" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg><svg x="100%" y="5" overflow="visible"><rect x="-9" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg></svg><i class="post"><b></b></i><svg class="rope" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 100 56" preserveAspectRatio="none" overflow="visible"><path d="M0 5Q50 82 100 5" stroke="#4a0508" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 5Q50 82 100 5" stroke="#a30f16" stroke-width="6" vector-effect="non-scaling-stroke"/></svg><svg x="0%" y="5" overflow="visible"><rect x="0" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg><svg x="100%" y="5" overflow="visible"><rect x="-9" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg></svg><i class="post"><b></b></i><svg class="rope end" aria-hidden="true"><svg width="100%" height="100%" viewBox="0 0 100 56" preserveAspectRatio="none" overflow="visible"><path d="M0 5Q45 42 100 44" stroke="#4a0508" stroke-width="9" vector-effect="non-scaling-stroke"/><path d="M0 5Q45 42 100 44" stroke="#a30f16" stroke-width="6" vector-effect="non-scaling-stroke"/></svg><svg x="0%" y="5" overflow="visible"><rect x="0" y="-4" width="9" height="8" rx="3" fill="#d5d9de"/></svg></svg></div>
     <div class="floor"></div>
   </section>
 
@@ -2191,6 +2140,14 @@
       <p class="note">to the most sweestest, coolest, funniest and beautiful(inside-out) girl i ever met, happy birthday
         cutu</p>
     </div>
+  </section>
+
+  <section id="story">
+    <h2>our little art project</h2>
+    <p class="say" role="status"></p>
+    <div class="st"></div>
+    <div class="board" style="display:flex;flex-direction:column;align-items:center;gap:8px"></div>
+    <div class="ctl"></div>
   </section>
 
   <section class="finale">
@@ -2318,7 +2275,8 @@
     }
     const slotEls = SLOTS.map((q, j) => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'ph'; b.style.transform = homography(q, 400, 500);
+      b.type = 'button'; b.className = 'ph'; const mx = q.reduce((t, p) => t + p[0], 0) / 4, my = q.reduce((t, p) => t + p[1], 0) / 4;
+      b.style.transform = homography(q.map(([x, y]) => [x + Math.sign(x - mx) * 4, y + Math.sign(y - my) * 4]), 400, 500);
       b.appendChild(new Image()); world.appendChild(b);
       b.addEventListener('click', () => {
         const st = STEPS.findIndex(x => x.room === room && x.slot === j);
@@ -2739,37 +2697,44 @@
       }
     };
 
-    /* ===== sparks (cracker cursor) ===== */
-    const cv = $('#fx'), c = cv.getContext('2d'); let W, H, P = [], m = { x: -99, y: -99, on: false }, last = { x: 0, y: 0 }, raf = 0;
-    function rs() { W = cv.width = innerWidth; H = cv.height = innerHeight } rs(); addEventListener('resize', rs);
-    function wake() { if (!raf) raf = requestAnimationFrame(loop) }
-    function emit(x, y, n) {
-      for (let i = 0; i < n; i++) { const g = Math.random() * 6.283, v = Math.random() * 3.8 + 1; P.push({ x, y, vx: Math.cos(g) * v, vy: Math.sin(g) * v - .4, l: 1, d: .022 + Math.random() * .024, w: Math.random() * 1.6 + .7, h: 34 + Math.random() * 12 }) }
-      if (P.length > 220) P.splice(0, P.length - 220); wake()
+    /* ===== slow pink streak behind the cursor ===== */
+    const cv = $('#fx'), c = cv.getContext('2d'); let W, H, raf = 0;
+    const T = [], N = 22, m = { x: 0, y: 0 }, P = [];
+    function emit(x, y, n) { // celebration bursts only
+      for (let i = 0; i < n; i++) { const g = Math.random() * 6.283, v = Math.random() * 3.8 + 1; P.push({ x, y, vx: Math.cos(g) * v, vy: Math.sin(g) * v - .4, l: 1 }) }
+      if (P.length > 220) P.splice(0, P.length - 220);
+      if (!raf) raf = requestAnimationFrame(loop);
     }
-    function mv(x, y) { m.x = x; m.y = y; m.on = true; const d = Math.hypot(x - last.x, y - last.y); emit(x, y, Math.min(8, 2 + d / 6 | 0)); last = { x, y } }
+    function rs() { W = cv.width = innerWidth; H = cv.height = innerHeight } rs(); addEventListener('resize', rs);
+    function mv(x, y) {
+      m.x = x; m.y = y;
+      if (!T.length) for (let i = 0; i < N; i++) T.push({ x, y });
+      if (!raf) raf = requestAnimationFrame(loop);
+    }
     addEventListener('pointermove', e => mv(e.clientX, e.clientY), { passive: true });
-    addEventListener('pointerdown', e => { m.x = e.clientX; m.y = e.clientY; m.on = true; emit(e.clientX, e.clientY, 14) }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', () => { m.on = false; wake() });
     addEventListener('touchmove', e => { const t = e.touches[0]; if (t) mv(t.clientX, t.clientY) }, { passive: true });
-    addEventListener('touchend', () => { m.on = false; wake() }, { passive: true });
     function loop() {
       raf = 0; c.clearRect(0, 0, W, H); c.globalCompositeOperation = 'lighter'; c.lineCap = 'round';
-      let k = 0; for (let i = 0; i < P.length; i++) {
-        const p = P[i]; p.vx *= .95; p.vy = p.vy * .95 + .08; p.x += p.vx; p.y += p.vy; p.l -= p.d;
-        if (p.l <= 0) continue; P[k++] = p;
-        const h = p.h - (1 - p.l) * 20, lit = 50 + p.l * 36, al = p.l * (.75 + Math.random() * .25), tx = p.x - p.vx * 2.2, ty = p.y - p.vy * 2.2, w = p.w * p.l + .4;
-        c.strokeStyle = `hsla(${h - 8},100%,54%,${al * .26})`; c.lineWidth = w * 3.6; c.beginPath(); c.moveTo(tx, ty); c.lineTo(p.x, p.y); c.stroke();
-        c.strokeStyle = `hsla(${h},100%,${lit}%,${al})`; c.lineWidth = w; c.beginPath(); c.moveTo(tx, ty); c.lineTo(p.x, p.y); c.stroke()
+      let moving = false;
+      T.forEach((p, i) => {
+        const t = i ? T[i - 1] : m, ease = i ? .38 : .11; // lower = more delay
+        p.x += (t.x - p.x) * ease; p.y += (t.y - p.y) * ease;
+        if (Math.abs(t.x - p.x) + Math.abs(t.y - p.y) > .4) moving = true;
+      });
+      for (const [width, color] of [[16, '255,60,160,.10'], [7, '255,95,180,.30'], [2.2, '255,205,232,.95']]) {
+        for (let i = 1; i < N; i++) {
+          const f = 1 - i / N;
+          if (Math.hypot(T[i].x - T[i - 1].x, T[i].y - T[i - 1].y) < .5) continue;
+          c.strokeStyle = `rgba(${color})`; c.lineWidth = width * f;
+          c.beginPath(); c.moveTo(T[i - 1].x, T[i - 1].y); c.lineTo(T[i].x, T[i].y); c.stroke();
+        }
       }
-      P.length = k;
-      if (m.on) {
-        for (let i = 0; i < 3; i++) { const g = Math.random() * 6.283, len = 3 + Math.random() * 7; c.strokeStyle = 'rgba(255,185,75,.85)'; c.lineWidth = 1.1; c.beginPath(); c.moveTo(m.x, m.y); c.lineTo(m.x + Math.cos(g) * len, m.y + Math.sin(g) * len); c.stroke() }
-        c.fillStyle = 'rgba(255,132,20,.22)'; c.beginPath(); c.arc(m.x, m.y, 14, 0, 6.283); c.fill();
-        c.fillStyle = 'rgba(255,173,59,.75)'; c.beginPath(); c.arc(m.x, m.y, 4.6, 0, 6.283); c.fill();
-        c.fillStyle = '#fff7dc'; c.beginPath(); c.arc(m.x, m.y, 2.1, 0, 6.283); c.fill()
+      for (let i = P.length - 1; i >= 0; i--) {
+        const q = P[i]; q.vx *= .95; q.vy = q.vy * .95 + .08; q.x += q.vx; q.y += q.vy; q.l -= .03;
+        if (q.l <= 0) { P.splice(i, 1); continue }
+        c.strokeStyle = `rgba(255,135,200,${q.l})`; c.lineWidth = 2; c.beginPath(); c.moveTo(q.x - q.vx * 2, q.y - q.vy * 2); c.lineTo(q.x, q.y); c.stroke();
       }
-      c.globalCompositeOperation = 'source-over'; if (P.length || m.on) raf = requestAnimationFrame(loop)
+      if (moving || P.length) raf = requestAnimationFrame(loop);
     }
 
     /* ===== loading screen: animated hand-drawn timeline (2006 -> 2026 -> 2027) ===== */
@@ -3352,6 +3317,7 @@
       introRaf = requestAnimationFrame(render);
     })();
   </script>
+  <script src="story.js"></script>
 </body>
 
 </html>
